@@ -77,7 +77,6 @@ button { font: inherit; }
 main { max-width: 1000px; margin: 0 auto; padding: 48px 28px 30px; }
 
 .page { min-height: calc(100vh - 144px); }
-.page[hidden] { display: none; }
 .home { display: flex; flex-direction: column; }
 
 h1 { margin: 0; text-align: center; font-size: clamp(32px, 5vw, 44px); line-height: 1.2; font-weight: 650; letter-spacing: -.5px; }

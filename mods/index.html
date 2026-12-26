@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sam's programming projects and game mods.">
+    <title>Mods | samllea1</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch {}</script>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+</head>
+<body>
+    <header>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z"/></svg>
+        </button>
+        <nav aria-label="Main navigation">
+            <a class="tab" id="home-tab" href="../">Home</a>
+            <div class="mods-nav">
+                <a class="tab" id="mods-tab" href="../mods/" aria-current="page">Mods</a>
+                <button class="menu-button" aria-label="Choose a game" aria-expanded="false" aria-controls="game-tabs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
+                <div class="game-tabs" id="game-tabs">
+                    <a class="tab game-tab" href="../mods/beamng/">BeamNG.drive</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page" id="mods">
+            <h1>Mods</h1>
+            <hr>
+            <div class="cards">
+                <a class="card" href="../mods/beamng/">
+                    <img class="icon" src="../assets/beamng.png" alt="" width="108" height="108">
+                    <div>
+                        <h2>BeamNG.drive</h2>
+                    </div>
+                    <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
