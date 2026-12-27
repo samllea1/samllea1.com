@@ -1,7 +1,12 @@
 const channel = "1586665832547754066";
 const server = "1586271003728941209";
 const cdn = "https://cdn.discordapp.com";
-const headers = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
+const origin = "https://samllea1.com";
+const headers = { "Access-Control-Allow-Origin": origin, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+
+function throttled(seconds) {
+    return Response.json({ error: "Too many requests" }, { status: 429, headers: { ...headers, "Retry-After": String(seconds) } });
+}
 
 function post(message) {
     const { id, author, content, timestamp, edited_timestamp, attachments, embeds, mentions, sticker_items } = message;
@@ -20,15 +25,21 @@ function post(message) {
 export default {
     async fetch(request, env, ctx) {
         const url = new URL(request.url);
+        if (request.headers.get("Origin") !== origin) return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+        const visitor = await env.VISITOR_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") });
+        if (!visitor.success) return throttled(60);
         const before = url.searchParams.get("before");
         if (request.method !== "GET" || url.pathname !== "/messages") return new Response(null, { status: 404, headers });
         if (before !== null && !/^\d{17,20}$/.test(before)) return new Response(null, { status: 400, headers });
         url.search = before ? "?before="+before : "";
         const cached = await caches.default.match(url.href);
         if (cached) return cached;
+        const upstream = await env.DISCORD_LIMIT.limit({ key: channel });
+        if (!upstream.success) return throttled(10);
         const endpoint = "https://discord.com/api/v10/channels/"+channel+"/messages?limit=25"+(before ? "&before="+before : "");
         const response = await fetch(endpoint, { headers: { Authorization: "Bot "+env.DISCORD_TOKEN, "User-Agent": "DiscordBot (https://samllea1.com, 1.0)" } });
-        if (!response.ok) return Response.json({ error: "Discord unavailable" }, { status: response.status === 429 ? 429 : 502, headers });
+        if (response.status === 429) return throttled(response.headers.get("Retry-After") || 10);
+        if (!response.ok) return Response.json({ error: "Discord unavailable" }, { status: 502, headers });
         const messages = await response.json();
         const next = messages.length === 25 ? messages.at(-1).id : null;
         const feed = Response.json({ posts: messages.map(post), next }, { headers: { ...headers, "Cache-Control": "public, max-age=30" } });
