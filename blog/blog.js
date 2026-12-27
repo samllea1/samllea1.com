@@ -57,9 +57,14 @@ function media(parent, url, type, label) {
     player.src = url;
 }
 
-function embed(parent, data) {
+function gifSource(data) {
     const animation = data.video?.proxy_url || data.video?.url;
-    if (data.type === "gifv" && /^https:\/\//i.test(animation)) {
+    return data.type === "gifv" && /^https:\/\//i.test(animation) ? animation : "";
+}
+
+function embed(parent, data) {
+    const animation = gifSource(data);
+    if (animation) {
         const gif = add(parent, "video", "media");
         gif.muted = true;
         gif.loop = true;
@@ -67,6 +72,7 @@ function embed(parent, data) {
         gif.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
         gif.controls = !gif.autoplay;
         gif.setAttribute("aria-label", data.title || "Animated GIF");
+        gif.onerror = () => gif.replaceWith(link(parent, data.url, "Open GIF"));
         gif.src = animation;
         if (gif.autoplay) gif.play().catch(() => gif.controls = true);
         return;
@@ -102,7 +108,9 @@ function render(post) {
     const actions = add(menu, "div");
     link(actions, post.link, "Open message");
     link(actions, invite, "Join server");
-    if (post.text) format(add(body, "div", "message"), post.text);
+    const gifs = new Set(post.embeds.filter(gifSource).map(item => item.url));
+    const caption = post.text.replace(/https?:\/\/[^\s<>]+/g, url => gifs.has(url) ? "" : url).trim();
+    if (caption) format(add(body, "div", "message"), caption);
     for (const file of post.files) media(add(body, "div"), file.url, file.content_type?.split("/")[0], file.description || file.filename);
     for (const item of post.embeds) embed(body, item);
     if (!post.text && !post.files.length && !post.embeds.length) link(body, post.link, "View this post on Discord");
