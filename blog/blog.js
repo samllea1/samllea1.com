@@ -58,6 +58,19 @@ function media(parent, url, type, label) {
 }
 
 function embed(parent, data) {
+    const animation = data.video?.proxy_url || data.video?.url;
+    if (data.type === "gifv" && /^https:\/\//i.test(animation)) {
+        const gif = add(parent, "video", "media");
+        gif.muted = true;
+        gif.loop = true;
+        gif.playsInline = true;
+        gif.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        gif.controls = !gif.autoplay;
+        gif.setAttribute("aria-label", data.title || "Animated GIF");
+        gif.src = animation;
+        if (gif.autoplay) gif.play().catch(() => gif.controls = true);
+        return;
+    }
     const box = add(parent, "div", "embed");
     if (data.color != null) box.style.borderLeftColor = "#"+data.color.toString(16).padStart(6,"0");
     if (data.thumbnail) image(box, data.thumbnail.proxy_url || data.thumbnail.url, "", "thumbnail");
