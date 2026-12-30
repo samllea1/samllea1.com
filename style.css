@@ -109,7 +109,7 @@ a.card:hover { background: var(--hover); border-color: var(--hover-border); }
 
 .icon { width: 108px; height: 108px; flex: 0 0 108px; border-radius: 0; object-fit: contain; background: #e6e6e6; padding: 14px; }
 
-#beamng .card { min-height: 120px; flex-direction: column; align-items: stretch; gap: 12px; }
+#beamng .card { min-height: 120px; }
 
 .card h2 { font-size: 21px; line-height: 1.3; font-weight: 600; margin: 0 0 7px; }
 #mods .card h2 { margin: 0; }
@@ -125,8 +125,8 @@ a.card:hover .arrow { color: var(--active); }
 .tag.paid { background: #a84811; }
 
 .card:has(> .card-actions):hover { background: var(--hover); border-color: var(--hover-border); }
-.card > .card-actions { flex: 0 0 auto; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-.action-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 15px; color: #fff; background: #287944; font-size: 14px; font-weight: 600; }
+.card > .card-actions { flex: 0 0 auto; align-self: flex-end; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.action-button { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 6px 11px; color: #fff; background: #287944; font-size: 12px; font-weight: 600; }
 .action-button.purchase { background: #a84811; }
 .action-button:hover { background: #318b50; }
 .action-button.purchase:hover { background: #bd571b; }
@@ -155,4 +155,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     .card:has(> .tag-row) { padding-top: 40px; }
     .arrow { width: 16px; height: 16px; flex-basis: 16px; }
     hr { margin-bottom: 28px; }
+}
+
+@media (max-width: 460px) {
+    #beamng .card { flex-direction: column; align-items: stretch; gap: 10px; }
 }
